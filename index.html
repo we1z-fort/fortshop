@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FortShop</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#2b0057,#6a00ff);
+color:white;
+text-align:center;
+}
+
+header{
+font-size:50px;
+font-weight:bold;
+padding:30px;
+}
+
+.shop{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:#1a0033;
+border-radius:15px;
+padding:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:#8b3dff;
+border:none;
+padding:12px 20px;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#a56bff;
+}
+
+.support{
+margin:40px;
+font-size:18px;
+}
+
+.lang{
+position:absolute;
+top:20px;
+right:20px;
+}
+
+.admin{
+position:absolute;
+top:20px;
+left:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="admin">
+<button onclick="admin()">Admin</button>
+</div>
+
+<div class="lang">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ru')">RU</button>
+</div>
+
+<header id="title">FortShop</header>
+
+<div class="shop" id="shop"></div>
+
+<div class="support">
+Support Telegram: <a href="https://t.me/we1z15" style="color:#caa6ff">@we1z15</a>
+</div>
+
+<script>
+
+let products = [
+{name:"Account 1",price:120,img:"https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f.png"},
+{name:"Account 2",price:200,img:"https://fortnite-api.com/images/cosmetics/br/cid_175_athena_commando_m_celestial.png"},
+{name:"Account 3",price:300,img:"https://fortnite-api.com/images/cosmetics/br/cid_242_athena_commando_f_fire.png"},
+{name:"Account 4",price:140,img:"https://fortnite-api.com/images/cosmetics/br/cid_286_athena_commando_m_blackwidow.png"},
+{name:"Account 5",price:220,img:"https://fortnite-api.com/images/cosmetics/br/cid_313_athena_commando_f.png"},
+{name:"Account 6",price:150,img:"https://fortnite-api.com/images/cosmetics/br/cid_434_athena_commando_f.png"},
+{name:"Account 7",price:330,img:"https://fortnite-api.com/images/cosmetics/br/cid_479_athena_commando_m.png"},
+{name:"Account 8",price:500,img:"https://fortnite-api.com/images/cosmetics/br/cid_657_athena_commando_m.png"},
+{name:"Account 9",price:210,img:"https://fortnite-api.com/images/cosmetics/br/cid_714_athena_commando_f.png"},
+{name:"Account 10",price:450,img:"https://fortnite-api.com/images/cosmetics/br/cid_780_athena_commando_m.png"}
+];
+
+function loadShop(){
+
+let shop=document.getElementById("shop");
+shop.innerHTML="";
+
+products.forEach((p,i)=>{
+
+shop.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>${p.price} UAH</p>
+<button onclick="buy(${i})">Buy</button>
+</div>
+`;
+
+});
+
+}
+
+function buy(id){
+alert("Purchase coming soon (cards / crypto)");
+}
+
+function admin(){
+
+let pass=prompt("Admin password");
+
+if(pass==="1234"){
+
+let data=prompt("Edit products JSON",JSON.stringify(products));
+
+products=JSON.parse(data);
+
+loadShop();
+
+}
+
+}
+
+function setLang(l){
+
+if(l==="ru"){
+document.getElementById("title").innerText="ФортШоп";
+}
+
+if(l==="en"){
+document.getElementById("title").innerText="FortShop";
+}
+
+}
+
+loadShop();
+
+</script>
+
+</body>
+</html>
